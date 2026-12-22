@@ -273,11 +273,13 @@ At 100%, the direct solver reproduces the inverse design exactly, validating the
 
 ## 1. Introduction
 
-The CFD work checks the design of Part 1 in two steps, with Onshape for the CAD and SimScale for the simulations:
-
+The analytical design of Part 1 relies on simplified models (mean-line analysis, empirical cascade correlations, inviscid radial equilibrium, ideal efficiency). They give the main dimensions of the fan, but cannot predict viscous losses, separation, tip clearance flows or the effects of the low Reynolds number. **Computational Fluid Dynamics (CFD)** solves the Navier-Stokes equations on the real geometry: it is used to check a design before manufacturing, to understand the flow (blade loading, wakes, swirl, separated regions), to predict the whole characteristic curve, and to iterate on the geometry at a much lower cost than prototypes. As it is itself a model, its results must be verified (convergence, mesh) and compared with experiments (Part 3).
+ 
+Here, CFD (Onshape for the CAD, SimScale for the simulations) checks the design of Part 1 in two steps:
+ 
 1. a **2D cascade** at the mean radius, to test the mean-line blade section of Part 1 §4;
-2. a **3D simulation of the complete fan**, built from the 3D blade design of Part 1 §5, to obtain the performance curves and compare them with the design point ($Q = 95$ m³/h, $\Delta P_0 = 9.69$ Pa at 1800 rpm).
-
+2. a **3D simulation of the complete fan**, built from the 3D blade design of Part 1 §5, to analyse the flow and obtain the performance curves, compared with the design point ($Q = 95$ m³/h, $\Delta P_0 = 9.69$ Pa at 1800 rpm) and with commercial PC fans.
+ 
 ---
 
 ## 2. 2D Cascade Analysis
