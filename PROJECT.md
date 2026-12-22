@@ -614,7 +614,7 @@ Based on the design targets established in Release 0, our physical test rig must
 - **Impeller Outer Diameter (*D*):** 120 mm (0.12 m)
 - **Hub Diameter (*D*<sub>hub</sub>):** 50 mm (Hub-to-tip ratio ν = 0.417)
 - **Design Rotational Speed (*N*):** 1800 rpm (ω = 188.5 rad/s)
-- **Design Static Pressure Rise (Δ*p*<sub>s</sub>):** 60 Pa
+- **Design Static Pressure Rise (Δ*p*<sub>s</sub>):** 4.90 Pa
 - **Design Volumetric Airflow (*q*<sub>V</sub>):** 0.02639 m³/s (95.0 m³/h or 55.9 CFM)
 
 ### 3.1.3 Relevant Aerodynamic & Dimensionless Variables
@@ -788,7 +788,9 @@ All final experimental curves will be presented with **95% confidence error bars
 *Source Reference:* Typical fan rating curve per ISO 5801 Clause 16 / AMCA 210.  
 *Figure Caption:* Expected output performance curves: Fan Total Pressure (Δ*p*<sub>t</sub> [Pa]) and Efficiency (η<sub>t</sub> [%]) vs. Flow Rate (*q*<sub>V</sub> [m³/h]), featuring ±2σ error bars for validation against 1D design and CFD predictions.
 
-## 3.6. 3D CAD Mechanical Design & Test Bench Integration
+---
+
+## 3.6. <u>3D CAD Mechanical Design & Test Bench Integration</u>
 
 ### 3.6.1 Fan Integration from the Design & CFD Study
 
@@ -825,7 +827,9 @@ In the current 3D CAD iteration, the primary pressure ports have been physically
 | **Ambient Conditions ($p_a, \text{RH}$)** | Digital barometer & hygrometer | **Planned (external)** | Positioned in the immediate test room environment (free inlet). |
 | **Electrical Power ($P_e$)** | Voltage & current sensor ($V, I$) | **Planned (external)** | Inline on the 12 V fan supply line for the calibrated motor method. |
 
-## 3.7. Operating Guide & Experimental Procedure
+---
+
+## 3.7. <u>Operating Guide & Experimental Procedure</u>
 
 To characterize the complete aerodynamic performance curves of our fan ($\Delta p_t - q_V$, $P_a - q_V$, and $\eta_t - q_V$) repeatably and in compliance with ISO 5801, the following operating protocol is established:
 
@@ -842,7 +846,9 @@ To characterize the complete aerodynamic performance curves of our fan ($\Delta 
 3. Log steady-state data: Wait for stabilization at each point and record $p_{s4}$, $\Delta p_{nozzle}$, $N$, $T$, $V$, and $I$ for at least 60 seconds (ISO 5801 Clause 7.5).
 4. Reduce & validate: Process the averaged data through the Section 3.5 pipeline to plot $q_V$, $\Delta p_t$, $\eta_t$, and $\pm 2\sigma$ error bars against the 1D and 3D CFD results.
 
-## 3.8. Identified Improvements & Future Work
+---
+
+## 3.8 <u>Identified Improvements & Future Work</u>
 
 Based on the technical review of the current 3D CAD assembly and the feedback received during the project presentation, the following improvements are planned for the next design iteration:
 
@@ -855,3 +861,17 @@ Nozzle & Straightener Geometric Refinements: Invert the current nozzle module 18
 Piezometer Ring Upgrade & Frame Clearance: Upgrade the single static pressure tap at Plane 4 to a 4-tap toroidal piezometer ring (spaced at $90^\circ$) to average out circumferential pressure asymmetries, and increase the height of the cradle mounts to provide adequate tool clearance for the lower flange bolts.
 
 3D Modeling of Pending Instrumentation: Design and integrate dedicated mounting brackets for the optical tachometer, the sealed thermocouple port, and a gasketed pass-through notch for the fan power cable.
+
+---
+
+## 3.9 <u>Conclusion</u>
+
+The experimental work package establishes a standardized **UNE-EN ISO 5801:2019 Category B** test bench specifically tailored to validate the 1D analytical calculations (Part 1) and 3D RANS CFD simulations (Part 2) of our 120 mm axial PC cooling fan. By translating the normative airway layout into a modular, flange-mounted 3D CAD assembly, the rig ensures coaxial alignment, straightforward access to internal conditioning elements, and controlled instrumentation placement.
+
+While the current CAD model already integrates the fan adapter, star-type flow straightener, metering nozzle section, and primary pressure ports, the pre-manufacturing review and course feedback highlighted key upgrades for the next iteration—most notably the addition of an auxiliary booster fan to overcome internal duct losses at low static pressures ($\Delta P_{\text{stat}} \approx 4.9\text{ Pa}$), an interchangeable nozzle plate system, and a 4-tap piezometer ring at Plane 4. Combined with the defined operating guide and uncertainty propagation pipeline, this architecture provides a solid foundation for reliable empirical characterization.
+
+### References (Part 3)
+
+* **UNE-EN ISO 5801:2019** (*ISO 5801:2017*). *Fans — Performance testing using standardized airways*.
+* **ISO 5167-3**. *Measurement of fluid flow by means of pressure differential devices inserted in circular cross-section conduits running full — Part 3: Nozzles and Venturi nozzles*.
+* **Castilla López, R.** *Advanced Fluid Dynamic Design — Experimental Instrumentation & Pressure Measurements* (Course Slides, ESEIAAT - UPC).
