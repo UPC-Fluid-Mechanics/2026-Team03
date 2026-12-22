@@ -31,7 +31,7 @@
 **University :** ESEIAAT - Universitat Politècnica de Catalunya (UPC)  
 **Course :** Advanced Fluid Dynamics Design         
 **School year :** 2026 – 2027  
-**Date :** [13/10/26]
+**Date :** [22/12/26]
 
 
 </div>
@@ -267,7 +267,7 @@ To check the design, the exit flow angles are kept fixed and the radial equilibr
 | 125% | -8.13 | 3.26 | Windmilling |
 | 140% | -18.74 | 4.10 | Windmilling |
 
-At 100%, the direct solver reproduces the inverse design exactly, validating the calculation. Below the design flow rate, hub incidence rises quickly and the hub axial velocity turns negative below roughly 65% of $Q_{\text{des}}$, meaning the hub stalls first. The high pressure rises predicted in this zone are an artifact of the inviscid model; in practice, stall and viscous losses reduce them significantly. Above the design flow rate, incidence becomes negative and the pressure rise drops below zero, so the rotor behaves
+At 100%, the direct solver reproduces the inverse design exactly, validating the calculation. Below the design flow rate, hub incidence rises quickly and the hub axial velocity turns negative below roughly 65% of $Q_{\text{des}}$, meaning the hub stalls first. The high pressure rises predicted in this zone are an artifact of the inviscid model. In practice, stall and viscous losses reduce them significantly. Above the design flow rate, incidence becomes negative and the pressure rise drops below zero, so the rotor behaves
 
 # Part 2 : CFD Analysis
 
@@ -277,8 +277,8 @@ The analytical design of Part 1 relies on simplified models (mean-line analysis,
  
 Here, CFD (Onshape for the CAD, SimScale for the simulations) checks the design of Part 1 in two steps:
  
-1. a **2D cascade** at the mean radius, to test the mean-line blade section of Part 1 §4;
-2. a **3D simulation of the complete fan**, built from the 3D blade design of Part 1 §5, to analyse the flow and obtain the performance curves, compared with the design point ($Q = 95$ m³/h, $\Delta P_0 = 9.69$ Pa at 1800 rpm) and with commercial PC fans.
+1. A **2D cascade** at the mean radius, to test the mean-line blade section of Part 1 §4.
+2. A **3D simulation of the complete fan**, built from the 3D blade design of Part 1 §5, to analyse the flow and obtain the performance curves, compared with the design point ($Q = 95$ m³/h, $\Delta P_0 = 9.69$ Pa at 1800 rpm) and with commercial PC fans.
  
 ---
 
@@ -326,7 +326,7 @@ The **Hex-dominant Parametric** mesher is used, because it gives direct control 
    - **Streamwise ($x$):** about 14 chords upstream (100 mm) and 40 chords downstream (300 mm), so that the inflow is uniform and the wake can dissipate before the outlet.
    - **Spanwise ($z$):** the two faces of the extruded section, with symmetry conditions (2D flow, no tip or end-wall effects).
 
-2. **Local refinements:** a **level 5** region refinement around the airfoil and its wake, from $(-0.04, -0.01805, -0.035)$ m to $(0.1, 0.01805, 0)$ m, and a level 5 surface refinement on the airfoil. The local cell size is $6\text{ mm}/2^5 \approx 0.19$ mm (about 40 cells along the chord). The mesh has **4.6 million cells**; since the refinement also splits the span into 32 cells, a thinner domain would reduce this cost without changing the 2D solution.
+2. **Local refinements:** a **level 5** region refinement around the airfoil and its wake, from $(-0.04, -0.01805, -0.035)$ m to $(0.1, 0.01805, 0)$ m, and a level 5 surface refinement on the airfoil. The local cell size is $6\text{ mm}/2^5 \approx 0.19$ mm (about 40 cells along the chord). The mesh has **4.6 million cells**. Since the refinement also splits the span into 32 cells, a thinner domain would reduce this cost without changing the 2D solution.
 
 ![Computational Domain and Refinement Box](<Release_01_Images/Mesh box blue.png>)
 
@@ -361,10 +361,10 @@ The simulation is steady (SIMPLE algorithm) with the **k-ω SST** turbulence mod
 
 ![Velocity Magnitude Contour](<Release_01_Images/Cascade2D_velocity_Release02.png>)
 
-The picture shows the relative velocity magnitude (0 to 11.15 m/s) in a plane of the cascade at the last iteration, seen from the top. The air enters at $\beta_1 = 71.95^\circ$ from the $x$ axis, so it moves mostly in the $+y$ direction (pitchwise) and slightly in $+x$; the airfoil appears inclined at the stagger angle, with its leading edge at the lower left.
+The picture shows the relative velocity magnitude (0 to 11.15 m/s) in a plane of the cascade at the last iteration, seen from the top. The air enters at $\beta_1 = 71.95^\circ$ from the $x$ axis, so it moves mostly in the $+y$ direction (pitchwise) and slightly in $+x$. The airfoil appears inclined at the stagger angle, with its leading edge at the lower left.
 
 - **Inflow.** Far from the blade, the field is uniform and yellow, at about 9 m/s ($W_1 = 9.11$ m/s): the inlet is far enough from the blade.
-- **Leading edge.** Just below the leading edge, a small lighter spot shows the **stagnation region**, where the air slows down before splitting between the two sides of the airfoil. Next to it, a red and orange zone (up to about 11 m/s) shows the strong **acceleration around the leading edge onto the suction side**; this local overspeed is the low-pressure region that produces the lift. It is concentrated on the front part of the profile, as expected for a cambered NACA profile at a positive angle of attack ($\beta_1 - \xi = 5.6^\circ$).
+- **Leading edge.** Just below the leading edge, a small lighter spot shows the **stagnation region**, where the air slows down before splitting between the two sides of the airfoil. Next to it, a red and orange zone (up to about 11 m/s) shows the strong **acceleration around the leading edge onto the suction side**. This local overspeed is the low-pressure region that produces the lift. It is concentrated on the front part of the profile, as expected for a cambered NACA profile at a positive angle of attack ($\beta_1 - \xi = 5.6^\circ$).
 - **Boundary layer.** The airfoil is surrounded by a thin dark-blue layer: the velocity drops to zero at the no-slip wall. The boundary layer stays attached along the whole chord: there is no large low-velocity region on the suction side, so the blade does not stall.
 - **Wake.** From the trailing edge, a narrow green-cyan band (about 4 to 6 m/s) leaves the blade: this is the **wake**, i.e. the velocity deficit caused by friction on the two sides of the airfoil. It is oriented at the outlet flow angle ($\beta_2 \approx 70.8^\circ$), almost parallel to the inflow, which shows visually that the **deflection is very small** ($\epsilon \approx 1.2^\circ$). The wake leaves through the upper periodic boundary and re-enters from the lower one (green streak at the bottom of the picture): this continuity confirms that the periodic conditions work correctly.
 - **Downstream.** Further downstream, the lighter oblique bands are the wakes of the neighbouring blades, which become wider and fainter as they mix with the surrounding flow. This mixing is the origin of part of the total pressure loss. The colour downstream is slightly lighter than upstream: the relative velocity decreases from 9.11 to about 8.6 m/s ($W_2 = c_x/\cos\beta_2$), and this deceleration in the blade frame is what produces the static pressure rise of the cascade.
@@ -408,7 +408,7 @@ The simulation is converged: the blade forces vary by less than $10^{-5}$ N over
 
 **The discrepancy is physical, not numerical.** The simulation is converged, the force and pressure balances close, and the two estimates of $\beta_2$ agree. The gap with the design comes from the low Reynolds number ($\text{Re}_c \approx 4\,370$) and from the limits of the mean-line correlations already pointed out in Part 1 §4.3:
 
-1. **Howell's correlation is used outside its range.** At $s/l = 4.92$ the blades are almost five chords apart and behave like isolated airfoils; the passage no longer guides the flow.
+1. **Howell's correlation is used outside its range.** At $s/l = 4.92$ the blades are almost five chords apart and behave like isolated airfoils. The passage no longer guides the flow.
 2. **The design deflection is a small difference of two large angles.** With $\delta^*/\theta = m\sqrt{s/l} = 0.82$, only 18 % of the camber turns the flow. A deviation only $0.9^\circ$ larger than Howell's estimate (+10 %) cuts the deflection by 45 %.
 3. **The boundary layers reduce the effective camber.** The laminar displacement thickness at the trailing edge ($1.72\, l/\sqrt{\text{Re}_c} \approx 0.19$ mm) is of the same order as the camber height (0.18 mm). The lift slope is about 0.075 per degree instead of the thin-airfoil value of 0.11, and the ideal lift coefficient reaches only $C_{L,id} \approx 0.59$ instead of 1.04. Even without viscosity, thin-airfoil theory gives only $C_L \approx 0.87$ at this angle of attack, so the design was slightly optimistic.
 4. **The drag is four times the assumed value.** $C_D \approx 0.02$ is only valid for $\text{Re}_c > 10^5$. Laminar friction alone gives $C_D \approx 0.04$ and form drag brings it to 0.083, which removes about 0.25 from $C_L$ ($C_L = C_{L,id} - C_D\tan\beta_m$). The Euler pressure rise drops to 5.6 Pa, and the viscous losses ($\approx 2.5$ Pa) bring the efficiency down to about 55 %.
@@ -460,7 +460,7 @@ The 7 profiles are lofted in Onshape, the tip is trimmed to $r = 60$ mm, and the
 | :---: | :---: |
 | ![](<Release_01_Images/SimScale_MRF.png>) | ![](<Release_01_Images/SimScale_setup.png>) |
 
-The left picture shows the MRF cylinder (in blue) enclosing the 8 blades and the hub; the right picture shows the whole fluid domain with the inlet on the large plenum face and the outlet at the end of the duct. The simulation is **pressure driven**: the flow rate is a result, and each outlet pressure gives one point of the curve, like each throttle position on the test bench. The first runs diverged because the MRF interface touched the blade tips and the hub faces; placing it in the middle of the tip gap and slightly beyond the hub solved the problem.
+The left picture shows the MRF cylinder (in blue) enclosing the 8 blades and the hub. The right picture shows the whole fluid domain with the inlet on the large plenum face and the outlet at the end of the duct. The simulation is **pressure driven**: the flow rate is a result, and each outlet pressure gives one point of the curve, like each throttle position on the test bench. The first runs diverged because the MRF interface touched the blade tips and the hub faces; placing it in the middle of the tip gap and slightly beyond the hub solved the problem.
 
 ![Residuals at free delivery](<Release_01_Images/p0_residuals.png>)
 *Residuals of the free-delivery run ($p_2 = 0$).*
@@ -499,7 +499,7 @@ Both views use the same static pressure scale (−40 to +25 Pa). The reference i
 | :---: | :---: |
 | ![](<Release_01_Images/velocity_meridional.png>) | ![](<Release_01_Images/velocity_axial_meridional.png>) |
 
-The cutting plane contains the rotation axis ($y = 0$); the flow goes from the plenum (left) to the outlet (right). The white rectangle is the hub.
+The cutting plane contains the rotation axis ($y = 0$). The flow goes from the plenum (left) to the outlet (right). The white rectangle is the hub.
 
 - **Upstream.** The air is almost at rest in the plenum ($U_x \approx 0$, dark blue in the left picture). Close to the duct entrance, the contour lines bend around the inlet fillet: the air is sucked from all directions and accelerates to about 1.5 to 2.5 m/s in the duct, before the rotor. In front of the hub nose, the velocity decreases (stagnation point seen in §3.3.1).
 - **At the rotor.** The thin green-yellow lines across the duct are the blades cut by the plane. The velocity displayed there is the velocity of the wall itself ($\omega r$, from 4.7 m/s at the hub to 11.3 m/s at the tip), since the air sticks to the rotating blades.
@@ -552,7 +552,7 @@ The figure shows, from top to bottom, the pressure rise, the shaft power and the
 
 ## 4. Conclusion
 
-**Design expectations.** The design aimed at $\Delta P_0 = 9.69$ Pa at 95 m³/h (4.9 Pa static + 4.8 Pa dynamic) with an outlet swirl of 0.93 m/s, assuming an **ideal efficiency** ($\eta = 1$). The 60 Pa of the technical specification comes from the electrical power of the Noctua divided by its flow rate ($1.8\text{ W} / 0.0298\text{ m}^3/\text{s} \approx 60$ Pa); it includes the motor losses and is not an aerodynamic target.
+**Design expectations.** The design aimed at $\Delta P_0 = 9.69$ Pa at 95 m³/h (4.9 Pa static + 4.8 Pa dynamic) with an outlet swirl of 0.93 m/s, assuming an **ideal efficiency** ($\eta = 1$). The 60 Pa of the technical specification comes from the electrical power of the Noctua divided by its flow rate ($1.8\text{ W} / 0.0298\text{ m}^3/\text{s} \approx 60$ Pa). This includes the motor losses and is not an aerodynamic target.
 
 | | Design (Part 1) | 2D cascade | 3D fan (95 m³/h) |
 | :--- | :---: | :---: |
