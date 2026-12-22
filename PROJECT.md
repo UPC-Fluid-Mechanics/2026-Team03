@@ -788,5 +788,70 @@ All final experimental curves will be presented with **95% confidence error bars
 *Source Reference:* Typical fan rating curve per ISO 5801 Clause 16 / AMCA 210.  
 *Figure Caption:* Expected output performance curves: Fan Total Pressure (Δ*p*<sub>t</sub> [Pa]) and Efficiency (η<sub>t</sub> [%]) vs. Flow Rate (*q*<sub>V</sub> [m³/h]), featuring ±2σ error bars for validation against 1D design and CFD predictions.
 
+## 3.6. 3D CAD Mechanical Design & Test Bench Integration
 
+### 3.6.1 Fan Integration from the Design & CFD Study
 
+The starting point for the physical test bench assembly is the 3D blade geometry developed by our Design and CFD leads in the previous work packages (7 NACA 65 airfoil sections following a mixed-vortex distribution, $Z = 8$ blades, outer diameter $D = 120\text{ mm}$, and hub diameter $D_h = 50\text{ mm}$, lofted in Onshape).
+
+Building upon this impeller geometry, we completed the mechanical housing of the fan within a standard $120 \times 120 \times 25\text{ mm}$ PC frame ($105\text{ mm}$ mounting hole spacing) and designed the surrounding aerodynamic test rig in full alignment with UNE-EN ISO 5801:2019 (Category B: Free Inlet, Ducted Outlet).
+
+![Figure — Blade Profile](https://github.com/UPC-Fluid-Mechanics/2026-Team03/blob/main/Release_01_Images/Blade%20profile.png)
+
+![Figure — Fan 3DModel](https://github.com/UPC-Fluid-Mechanics/2026-Team03/blob/main/Release_01_Images/Axial%20Fan.png)
+
+### 3.6.2 Modular Airway Architecture & Structural Base
+
+To ensure test repeatability, coaxial alignment, and straightforward access to internal components, the cylindrical test duct ($D_{in} = 120\text{ mm}$) was conceived as a modular assembly joined via circular flanges with an 8-bolt pattern:
+
+- Square-to-Circular Adapter Plate: A rigid transition interface designed to couple the square $120 \times 120\text{ mm}$ fan casing to the first circular duct flange, guaranteeing coaxiality and an airtight seal at Plane 2.
+- Initial Duct & Star-Type Flow Straightener: A cylindrical module housing the 8-blade radial straightener to eliminate the tangential swirl component ($v_\theta$) imparted by the rotor before the airflow reaches the static pressure measuring plane.
+- Intermediate Stabilization & Measuring Duct (Plane 4): A straight duct section downstream of the straightener allowing the velocity profile to stabilize prior to static pressure acquisition ($p_{s4}$).
+- Flow-Metering Section (Nozzle): A downstream constriction module intended to determine the volumetric airflow rate ($q_V$) via differential pressure ($\Delta p$).
+- Structural Support Frame: A rigid base composed of two parallel longitudinal rails and three semicircular cradle mounts, engineered to maintain duct concentricity and dampen mechanical vibrations during fan curve sweeps.
+
+![Figure — Isometric view of the complete 3D CAD test bench assembly.](https://github.com/UPC-Fluid-Mechanics/2026-Team03/blob/main/Release_01_Images/TestBench.png)
+
+### 3.6.3 Instrumentation Integration Status in the 3D Model
+
+In the current 3D CAD iteration, the primary pressure ports have been physically modeled, while the remaining sensors from the instrumentation chain (Section 3.3) are accounted for and scheduled for integration in the next CAD revision:
+
+| Physical Variable | Sensor / Device | 3D CAD Status | Location & Integration Criteria |
+| :--- | :--- | :--- | :--- |
+| **Static Pressure ($p_{s4}$)** | Downstream (*aval*) pressure sensor | **Integrated** | Intermediate duct, downstream of the straightener (Plane 4). |
+| **Auxiliary Pressure** | Upstream (*amont*) pressure sensor | **Integrated** | Initial duct, between fan exit and straightener (for internal straightener pressure-drop assessment). |
+| **Rotational Speed ($N$)** | Optical laser tachometer | **Planned (pending CAD)** | External oblique bracket aimed at the blades/hub, preserving unobstructed free-inlet clearance ($\ge 1.5D$). |
+| **Air Temperature ($T$)** | Thermocouple / Pt100 RTD | **Planned (pending CAD)** | Sealed port downstream of Plane 4 (or at ambient intake) for real-time air density ($\rho_a$) calculation. |
+| **Ambient Conditions ($p_a, \text{RH}$)** | Digital barometer & hygrometer | **Planned (external)** | Positioned in the immediate test room environment (free inlet). |
+| **Electrical Power ($P_e$)** | Voltage & current sensor ($V, I$) | **Planned (external)** | Inline on the 12 V fan supply line for the calibrated motor method. |
+
+## 3.7. Operating Guide & Experimental Procedure
+
+To characterize the complete aerodynamic performance curves of our fan ($\Delta p_t - q_V$, $P_a - q_V$, and $\eta_t - q_V$) repeatably and in compliance with ISO 5801, the following operating protocol is established:
+
+### 3.7.1 Pre-Test Setup & Verification
+
+1. Check airtightness: Tighten all 8-bolt flanges and verify gasket seating to prevent air leaks.
+2. Clear the intake: Keep the fan inlet unobstructed ($1.5D$ axially, $2.5D$ radially).
+3. Log ambient & zero sensors: Record ambient $p_a$, $T_a$, and $\text{RH}$ with the fan off, then zero-offset all pressure transducers. 
+
+### 3.7.2 Fan Curve Sweep Protocol
+
+1. Stabilize speed: Power the fan and set it to $1800\text{ rpm}$, verified via the optical tachometer.
+2. Sweep system resistance: Adjust the circuit from Free Delivery ($\Delta p_s \approx 0\text{ Pa}$) to Shut-Off ($q_V = 0$) across 8–10 points.
+3. Log steady-state data: Wait for stabilization at each point and record $p_{s4}$, $\Delta p_{nozzle}$, $N$, $T$, $V$, and $I$ for at least 60 seconds (ISO 5801 Clause 7.5).
+4. Reduce & validate: Process the averaged data through the Section 3.5 pipeline to plot $q_V$, $\Delta p_t$, $\eta_t$, and $\pm 2\sigma$ error bars against the 1D and 3D CFD results.
+
+## 3.8. Identified Improvements & Future Work
+
+Based on the technical review of the current 3D CAD assembly and the feedback received during the project presentation, the following improvements are planned for the next design iteration:
+
+Auxiliary Booster Fan Integration: Because our 120 mm PC fan operates at very low static pressures ($\Delta P_{stat} \approx 4.9\text{ Pa}$ at the nominal point), the internal friction and minor losses of the duct, straightener, and nozzle prevent the fan from naturally reaching the free-delivery point ($\Delta p_s = 0\text{ Pa}$). Following our professor's recommendation and ISO 5801 Clause 10.2.3, an auxiliary booster fan will be added at the downstream outlet to offset internal rig losses and allow full characterization of the high-flow regime.
+
+Interchangeable Nozzle Plate System: To vary system impedance in a controlled manner across different tests while maintaining a high-resolution, measurable differential pressure ($\Delta p$) over the entire flow range, we plan to implement an interchangeable nozzle plate (or multi-nozzle partition per ISO 5801 Annex A) working in tandem with the adjustable VSS throttle.
+
+Nozzle & Straightener Geometric Refinements: Invert the current nozzle module 180° so that it converges in the direction of the airflow, refine its internal contour to a standardized ISO 5167 elliptical profile, and adjust the unobstructed straight duct length between the fan discharge and the straightener leading edge to $2D$ ($240\text{ mm}$).
+
+Piezometer Ring Upgrade & Frame Clearance: Upgrade the single static pressure tap at Plane 4 to a 4-tap toroidal piezometer ring (spaced at $90^\circ$) to average out circumferential pressure asymmetries, and increase the height of the cradle mounts to provide adequate tool clearance for the lower flange bolts.
+
+3D Modeling of Pending Instrumentation: Design and integrate dedicated mounting brackets for the optical tachometer, the sealed thermocouple port, and a gasketed pass-through notch for the fan power cable.
