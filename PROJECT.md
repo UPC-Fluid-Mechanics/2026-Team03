@@ -788,6 +788,18 @@ All final experimental curves will be presented with **95% confidence error bars
 *Source Reference:* Typical fan rating curve per ISO 5801 Clause 16 / AMCA 210.  
 *Figure Caption:* Expected output performance curves: Fan Total Pressure (Δ*p*<sub>t</sub> [Pa]) and Efficiency (η<sub>t</sub> [%]) vs. Flow Rate (*q*<sub>V</sub> [m³/h]), featuring ±2σ error bars for validation against 1D design and CFD predictions.
 
+### 3.5.3 Error Sources & Sensor Uncertainties
+
+To account for measurement limitations prior to physical testing, potential error sources are classified into **systematic (Type B)** and **random (Type A)** uncertainties:
+
+* **Differential Pressure (`KELLER PD-39X`, 0–250 Pa, ±0.1% FS):** Introduces an absolute uncertainty of ±0.25 Pa. While negligible for high nozzle pressure drops, it becomes the dominant error source when measuring the low static pressure rise of a compact 120 mm PC fan.
+* **Flow Metering (ISO 5167 Elliptical Nozzle, $d = 60\text{ mm}$):** Affected by the standard uncertainty of the analytical discharge coefficient ($C_d$) and the machining tolerance of the throat diameter.
+* **Ambient Conditions (`Bosch BME280` ±1 hPa, `Pt100` ±0.2 °C):** Directly propagate into the calculated air density ($\rho_a$), though their relative impact on airflow and pressure remains minor.
+* **Rotational Speed (Optical Laser Tachometer, ±0.05%, 1 rpm resolution):** Provides high-precision speed verification with minimal contribution to the overall uncertainty budget.
+* **Electrical Power & Installation Effects:** Includes shunt/ADC tolerance for electrical input ($P_e$), motor calibration losses, potential air leakage across the flanged joints, and turbulent flow fluctuations (mitigated by 60-second steady-state averaging per ISO 5801 Clause 7.5).
+
+Overall, the uncertainty in volumetric airflow ($q_V$) is primarily governed by the nozzle discharge coefficient and differential pressure sensor, whereas the uncertainty in fan pressure ($\Delta p_t$) and total efficiency ($\eta_t$) is most sensitive to the low-range static pressure reading at Plane 4.
+
 ---
 
 ## 3.6. <u>3D CAD Mechanical Design & Test Bench Integration</u>
